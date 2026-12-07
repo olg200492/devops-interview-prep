@@ -10,6 +10,8 @@ Here’s what’s included:
 - Guidance for behavioral interview questions
 - Resume preparation tips, useful tools, and an ATS keyword checker
 
+> 🙏 **Credits:** This is a fork of [techiescamp/devops-interview-prep](https://github.com/techiescamp/devops-interview-prep). The 14-day plan and study content are by [TechiesCamp](https://github.com/techiescamp), and the ATS section was contributed by [Alex Philip](https://github.com/alexphilipjames). This fork adds the hands-on labs and the lab website.
+
 > 🌐 **Lab website:** https://olg200492.github.io/devops-interview-prep/
 >
 > 🚀 **Quick start:** `git clone` this repo, then `docker compose -f labs/toolbox/compose.yaml run --rm toolbox` — see [Getting started](https://olg200492.github.io/devops-interview-prep/getting-started/). Lab code lives in [`labs/`](https://github.com/olg200492/devops-interview-prep/tree/main/labs), site pages in [`docs/`](https://github.com/olg200492/devops-interview-prep/tree/main/docs).

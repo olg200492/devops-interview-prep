@@ -3,6 +3,8 @@
 !!! abstract "Goal"
     Get past the **Applicant Tracking System** (the software that parses, scores and filters resumes before a human reads them) by tailoring your resume to each job description, and measure it instead of guessing.
 
+The ATS background this lab builds on was contributed to the original plan by [Alex Philip](https://github.com/alexphilipjames).
+
 **Time:** 1–2 hours per target role · **Where:** toolbox (or any Python 3) · **Files:** [`labs/ats/`](https://github.com/olg200492/devops-interview-prep/tree/main/labs/ats)
 
 ## How an ATS treats your resume

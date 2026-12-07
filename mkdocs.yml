@@ -3,6 +3,8 @@ site_description: A 14-day DevOps interview plan with a runnable, local hands-on
 site_url: https://olg200492.github.io/devops-interview-prep/
 repo_url: https://github.com/olg200492/devops-interview-prep
 repo_name: devops-interview-prep
+copyright: >-
+  Study plan by <a href="https://github.com/techiescamp/devops-interview-prep">TechiesCamp</a> (ATS section by <a href="https://github.com/alexphilipjames">Alex Philip</a>). Hands-on labs and site by <a href="https://github.com/olg200492">olg200492</a>.
 edit_uri: edit/main/docs/
 
 theme:

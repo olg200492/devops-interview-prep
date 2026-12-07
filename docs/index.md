@@ -9,6 +9,9 @@ A **14-day plan** for DevOps Engineer interviews, with a **runnable lab for ever
 
 [Get started :material-rocket-launch:](getting-started.md){ .md-button .md-button--primary } [Read the 14-day plan :material-calendar:](plan.md){ .md-button }
 
+!!! quote "Credits"
+    The 14-day plan comes from [techiescamp/devops-interview-prep](https://github.com/techiescamp/devops-interview-prep) by [TechiesCamp](https://github.com/techiescamp), with the ATS section by [Alex Philip](https://github.com/alexphilipjames). This fork adds the hands-on labs and this site.
+
 !!! tip "Your progress is saved"
     Every exercise has a checkbox. Tick it and it's remembered in this browser, with a progress bar at the top of each lab.
 
