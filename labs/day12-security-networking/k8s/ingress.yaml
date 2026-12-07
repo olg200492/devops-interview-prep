@@ -1,0 +1,22 @@
+# One entry point (L7), many services: route by host and path.
+#   curl -H "Host: shop.localtest.me" http://localhost/          → web
+#   (*.localtest.me resolves to 127.0.0.1, so http://shop.localtest.me works in a browser too)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shop
+  namespace: shop
+  annotations:
+    nginx.ingress.kubernetes.io/limit-rps: "20"      # basic rate limiting at the edge
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: shop.localtest.me
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port: { number: 80 }

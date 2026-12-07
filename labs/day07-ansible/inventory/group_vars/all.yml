@@ -1,0 +1,13 @@
+---
+# Applies to every host. Lowest-precedence inventory variables.
+timezone: UTC
+admin_users:
+  - name: deploy
+    shell: /bin/bash
+  - name: ops
+    shell: /bin/bash
+base_packages:
+  - curl
+  - vim
+  - htop
+  - tree

@@ -1,0 +1,61 @@
+# Observability stack: app → Prometheus/Alertmanager (metrics), Alloy → Loki (logs), Jaeger (traces), Grafana (UI)
+#   docker compose -f labs/day11-observability/compose.yaml up -d --build
+#   Grafana http://localhost:3000 · Prometheus http://localhost:9090 · Alertmanager http://localhost:9093 · Jaeger http://localhost:16686
+services:
+  app:
+    build: ./app
+    ports: ["8000:8000"]
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      ERROR_RATE: "0.02"
+    labels: { logging: "alloy" }
+
+  loadgen:                                   # steady synthetic traffic
+    image: curlimages/curl:latest
+    depends_on: [app]
+    entrypoint: ["sh", "-c", "while true; do curl -s -o /dev/null app:8000/api/orders; curl -s -o /dev/null app:8000/api/catalog; curl -s -o /dev/null app:8000/nope; sleep 0.2; done"]
+
+  prometheus:
+    image: prom/prometheus:latest
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--web.enable-lifecycle"]
+    volumes: ["./prometheus:/etc/prometheus:ro"]
+    ports: ["9090:9090"]
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    volumes: ["./alertmanager:/etc/alertmanager:ro"]
+    ports: ["9093:9093"]
+
+  alert-sink:                                # pretend Slack/PagerDuty: logs every webhook it receives
+    image: mendhak/http-https-echo:latest
+    environment: { HTTP_PORT: "8080", LOG_IGNORE_PATH: "/health" }
+
+  node-exporter:                             # host/VM metrics (CPU, memory, disk, network) for USE
+    image: prom/node-exporter:latest
+
+  loki:
+    image: grafana/loki:latest
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+
+  alloy:                                     # log shipper: Docker container logs → Loki
+    image: grafana/alloy:latest
+    command: ["run", "/etc/alloy/config.alloy", "--server.http.listen-addr=0.0.0.0:12345"]
+    volumes:
+      - ./alloy:/etc/alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports: ["12345:12345"]
+
+  jaeger:
+    image: jaegertracing/jaeger:latest
+    ports: ["16686:16686"]
+
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]

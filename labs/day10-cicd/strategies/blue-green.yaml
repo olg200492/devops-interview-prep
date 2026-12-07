@@ -1,0 +1,52 @@
+# BLUE/GREEN: two full environments; the Service selector decides which one gets ALL traffic.
+# Switch:   kubectl -n deploy patch svc app -p '{"spec":{"selector":{"app":"app","color":"green"}}}'
+# Rollback: patch it back to blue. Instant, because blue is still running.
+apiVersion: v1
+kind: Namespace
+metadata: { name: deploy }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: app-blue, namespace: deploy }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: app, color: blue } }
+  template:
+    metadata: { labels: { app: app, color: blue } }
+    spec:
+      containers:
+        - name: app
+          image: hashicorp/http-echo:1.0
+          args: ["-text=v1 (blue)", "-listen=:5678"]
+          ports: [{ containerPort: 5678 }]
+          readinessProbe: { httpGet: { path: /, port: 5678 } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: app-green, namespace: deploy }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: app, color: green } }
+  template:
+    metadata: { labels: { app: app, color: green } }
+    spec:
+      containers:
+        - name: app
+          image: hashicorp/http-echo:1.0
+          args: ["-text=v2 (green)", "-listen=:5678"]
+          ports: [{ containerPort: 5678 }]
+          readinessProbe: { httpGet: { path: /, port: 5678 } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: app, namespace: deploy }
+spec:
+  selector: { app: app, color: blue }      # ← live environment
+  ports: [{ port: 80, targetPort: 5678 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: app-preview, namespace: deploy }
+spec:
+  selector: { app: app, color: green }     # ← test the idle environment before switching
+  ports: [{ port: 80, targetPort: 5678 }]

@@ -1,0 +1,6 @@
+<!doctype html>
+<html><body style="font-family:sans-serif;text-align:center;margin-top:15vh">
+  <h1>{{ site_title }}</h1>
+  <p>host <b>{{ inventory_hostname }}</b> · {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }} · {{ ansible_facts['processor_vcpus'] }} vCPU</p>
+  <p>admins: {{ admin_users | map(attribute='name') | join(', ') }}</p>
+</body></html>

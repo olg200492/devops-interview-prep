@@ -1,0 +1,7 @@
+# Labs run inside Linux containers via bind mounts, so files must keep LF
+# line endings even on Windows checkouts (CRLF breaks shebangs: /bin/bash^M).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary

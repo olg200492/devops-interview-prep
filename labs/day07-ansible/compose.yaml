@@ -1,0 +1,23 @@
+# Ansible lab: the toolbox is the control node; node1/node2 are managed Ubuntu servers (SSH).
+#   docker compose -f labs/day07-ansible/compose.yaml up -d --build
+#   docker compose -f labs/day07-ansible/compose.yaml exec toolbox bash
+include:
+  - ../toolbox/compose.yaml
+services:
+  node1:
+    build: ./node
+    hostname: node1
+    labels: { ansible-lab: "web" }      # used by the dynamic inventory
+    networks: [labnet]
+    ports: ["8181:80"]
+  node2:
+    build: ./node
+    hostname: node2
+    labels: { ansible-lab: "web" }
+    networks: [labnet]
+    ports: ["8182:80"]
+  db1:
+    build: ./node
+    hostname: db1
+    labels: { ansible-lab: "db" }
+    networks: [labnet]

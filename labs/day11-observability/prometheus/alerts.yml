@@ -1,0 +1,30 @@
+groups:
+  - name: shop-api
+    rules:
+      # Recording rules: precompute expensive queries; dashboards and alerts reuse them.
+      - record: route:http_requests:rate1m
+        expr: sum by (route) (rate(http_requests_total[1m]))
+      - record: job:http_error_ratio:rate1m
+        expr: sum(rate(http_requests_total{status=~"5.."}[1m])) / sum(rate(http_requests_total[1m]))
+
+      - alert: ShopApiDown
+        expr: up{job="shop-api"} == 0
+        for: 30s
+        labels: { severity: page }
+        annotations:
+          summary: "shop-api is down ({{ $labels.instance }})"
+          runbook: "https://example.com/runbooks/shop-api-down"
+
+      - alert: HighErrorRate                      # symptom-based: users see errors
+        expr: job:http_error_ratio:rate1m > 0.05
+        for: 1m
+        labels: { severity: page }
+        annotations:
+          summary: "5xx ratio is {{ $value | humanizePercentage }} (SLO threshold 5%)"
+
+      - alert: HighLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{route="/api/orders"}[1m]))) > 0.5
+        for: 1m
+        labels: { severity: ticket }
+        annotations:
+          summary: "p99 latency for /api/orders is {{ $value | humanizeDuration }}"

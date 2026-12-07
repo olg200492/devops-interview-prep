@@ -1,0 +1,46 @@
+# The same pipeline in GitLab CI (.gitlab-ci.yml), for comparison.
+stages: [test, build, deploy]
+
+variables:
+  APP_DIR: labs/day08-docker
+  IMAGE: $CI_REGISTRY_IMAGE/visit-counter:$CI_COMMIT_SHORT_SHA
+
+test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install -r $APP_DIR/app/requirements.txt pytest ruff
+    - ruff check $APP_DIR/app
+    - pytest -q $APP_DIR/app
+
+build:
+  stage: build
+  image: docker:27
+  services: [docker:27-dind]
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $IMAGE $APP_DIR
+    - docker push $IMAGE
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy_staging:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  environment: { name: staging }
+  script:
+    - kubectl -n shop set image deploy/web web=$IMAGE
+    - kubectl -n shop rollout status deploy/web
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy_prod:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  environment: { name: production }
+  when: manual          # the approval gate
+  needs: [deploy_staging]
+  script:
+    - kubectl --context prod -n shop set image deploy/web web=$IMAGE
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

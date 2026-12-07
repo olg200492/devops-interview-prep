@@ -1,0 +1,5 @@
+---
+# Role defaults: the LOWEST precedence. Inventory vars and -e override them.
+nginx_port: 80
+site_title: "Hello from Ansible"
+site_root: /var/www/app

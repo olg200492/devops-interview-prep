@@ -1,0 +1,3 @@
+---
+# Host-specific override: beats group_vars.
+site_title: "node1 (canary)"

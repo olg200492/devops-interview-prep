@@ -1,0 +1,18 @@
+upstream app {
+    zone app 64k;   # shared memory: all nginx workers share one round-robin counter
+    # round robin by default; try: least_conn; or ip_hash;
+%{ for b in backends ~}
+    server ${b}:80 max_fails=2 fail_timeout=5s;
+%{ endfor ~}
+}
+
+server {
+    listen 80;
+    location / {
+        proxy_pass http://app;
+        add_header X-Upstream $upstream_addr always;
+    }
+    location = /lb-health {
+        return 200 "ok\n";
+    }
+}

@@ -1,0 +1,10 @@
+# Mock AWS (moto) + the toolbox on one network. No AWS account or bill.
+#   docker compose -f labs/day03-git-cloud/compose.yaml up -d
+#   docker compose -f labs/day03-git-cloud/compose.yaml exec toolbox bash
+include:
+  - ../toolbox/compose.yaml
+services:
+  moto:
+    image: motoserver/moto:latest
+    networks: [labnet]
+    ports: ["5000:5000"]     # dashboard: http://localhost:5000/moto-api/

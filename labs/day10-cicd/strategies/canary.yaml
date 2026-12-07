@@ -1,0 +1,43 @@
+# CANARY (replica-ratio style): one Service selects BOTH tracks by the shared "app" label.
+# 9 stable + 1 canary pods ≈ 10% of requests hit the canary. Promote by scaling, or abort by deleting.
+# (Precise % splits independent of replica counts need an Ingress/Gateway or service mesh, or Argo Rollouts.)
+apiVersion: v1
+kind: Namespace
+metadata: { name: deploy }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: checkout-stable, namespace: deploy }
+spec:
+  replicas: 9
+  selector: { matchLabels: { app: checkout, track: stable } }
+  template:
+    metadata: { labels: { app: checkout, track: stable } }
+    spec:
+      containers:
+        - name: app
+          image: hashicorp/http-echo:1.0
+          args: ["-text=v1 stable", "-listen=:5678"]
+          ports: [{ containerPort: 5678 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: checkout-canary, namespace: deploy }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: checkout, track: canary } }
+  template:
+    metadata: { labels: { app: checkout, track: canary } }
+    spec:
+      containers:
+        - name: app
+          image: hashicorp/http-echo:1.0
+          args: ["-text=v2 CANARY", "-listen=:5678"]
+          ports: [{ containerPort: 5678 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: checkout, namespace: deploy }
+spec:
+  selector: { app: checkout }               # no "track": both versions receive traffic
+  ports: [{ port: 80, targetPort: 5678 }]

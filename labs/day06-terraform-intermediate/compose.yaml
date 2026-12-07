@@ -1,0 +1,31 @@
+# Day 6 backing services:
+#   s3    → S3-compatible API (moto) for Terraform remote state + lock files
+#   vault → HashiCorp Vault in dev mode (root token "root") for secrets
+#   docker compose -f labs/day06-terraform-intermediate/compose.yaml up -d --build
+#   docker compose -f labs/day06-terraform-intermediate/compose.yaml exec toolbox bash
+include:
+  - ../toolbox/compose.yaml
+services:
+  s3:
+    image: motoserver/moto:latest
+    networks: [labnet]
+    ports: ["5000:5000"]
+  vault:
+    image: hashicorp/vault:latest
+    command: server -dev -dev-root-token-id=root -dev-listen-address=0.0.0.0:8200
+    cap_add: [IPC_LOCK]
+    environment:
+      VAULT_ADDR: http://127.0.0.1:8200
+      VAULT_TOKEN: root
+    networks: [labnet]
+    ports: ["8200:8200"]     # UI: http://localhost:8200 (token: root)
+    healthcheck:
+      test: ["CMD", "vault", "status"]
+      interval: 2s
+      retries: 20
+  vault-seed:                # writes the DB credentials the stack reads
+    image: hashicorp/vault:latest
+    depends_on: { vault: { condition: service_healthy } }
+    environment: { VAULT_ADDR: "http://vault:8200", VAULT_TOKEN: root }
+    entrypoint: ["sh", "-c", "vault kv put secret/lab/db username=app password=$$(head -c 18 /dev/urandom | base64)"]
+    networks: [labnet]

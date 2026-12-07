@@ -1,0 +1,44 @@
+# Zero-trust inside the namespace: deny everything, then allow only the flows the app needs.
+#   any pod ──✗──> redis        web ──✓──> redis:6379        ingress-nginx ──✓──> web:8000
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: shop
+spec:
+  podSelector: {}                  # every pod in the namespace
+  policyTypes: [Ingress]           # no ingress rules listed = deny all inbound
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: redis-from-web-only
+  namespace: shop
+spec:
+  podSelector:
+    matchLabels: { app: redis }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: web }
+      ports:
+        - { protocol: TCP, port: 6379 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-from-ingress-and-debug
+  namespace: shop
+spec:
+  podSelector:
+    matchLabels: { app: web }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: ingress-nginx }
+        - podSelector:
+            matchLabels: { role: debug }      # lets labelled debug pods in "shop" test web
+      ports:
+        - { protocol: TCP, port: 8000 }

@@ -1,0 +1,4 @@
+---
+# Only hosts in the [web] group get these.
+nginx_port: 80
+site_title: "Ansible-managed web tier"

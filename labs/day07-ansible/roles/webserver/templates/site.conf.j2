@@ -1,0 +1,14 @@
+# {{ ansible_managed }}
+server {
+    listen {{ nginx_port }} default_server;
+    root {{ site_root }};
+    index index.html;
+    server_tokens off;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    location = /health {
+        return 200 "ok\n";
+    }
+}

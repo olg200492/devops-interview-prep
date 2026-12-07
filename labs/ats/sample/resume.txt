@@ -1,0 +1,33 @@
+ALEX EXAMPLE
+DevOps Engineer
+alex@example.com | github.com/alex-example | linkedin.com/in/alex-example
+
+Summary
+DevOps engineer with 5 years of experience automating cloud infrastructure and delivery
+pipelines on AWS. Focused on reliability, developer experience and cost.
+
+Skills
+Cloud: AWS (EC2, S3, RDS, VPC, IAM)
+Containers: Docker, Kubernetes
+Infrastructure as Code: Terraform, Ansible
+CI/CD: Jenkins, GitLab CI
+Monitoring: Prometheus, Grafana, ELK
+Languages: Python, Bash
+OS: Linux (Ubuntu, RHEL)
+
+Experience
+DevOps Engineer, Example Retail Co. (2022 - present)
+- Migrated 25 services from VMs to Kubernetes, cutting infrastructure cost by 30%
+- Built Jenkins pipelines that reduced deployment time from 2 hours to 15 min
+- Wrote Terraform modules for VPC, RDS and ECS used by 6 teams
+- Introduced Prometheus alerting that reduced mean time to recovery by 40%
+
+Systems Engineer, Example Hosting Ltd. (2020 - 2022)
+- Automated server provisioning for 300 servers with Ansible
+- Wrote Python and Bash tooling for backups and log rotation
+
+Education
+B.Sc. Computer Science
+
+Certifications
+AWS Certified Solutions Architect - Associate

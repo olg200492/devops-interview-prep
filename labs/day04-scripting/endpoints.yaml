@@ -1,0 +1,16 @@
+# Targets for health_check.py / health_check.sh
+timeout_seconds: 5
+retries: 2
+endpoints:
+  - name: example
+    url: https://example.com
+    expect_status: 200
+  - name: httpbin-ok
+    url: https://httpbin.org/status/200
+    expect_status: 200
+  - name: httpbin-broken
+    url: https://httpbin.org/status/503
+    expect_status: 200
+  - name: does-not-exist
+    url: https://no-such-host.invalid
+    expect_status: 200

@@ -1,0 +1,10 @@
+.lab-progress {
+  position: relative; height: 1.6rem; margin: 0 0 1.5rem; border-radius: .4rem;
+  background: var(--md-default-fg-color--lightest); overflow: hidden; font-size: .7rem;
+}
+.lab-progress__fill { position: absolute; inset: 0 auto 0 0; background: var(--md-accent-fg-color); opacity: .35; transition: width .3s; }
+.lab-progress span { position: relative; display: block; line-height: 1.6rem; padding-left: .6rem; font-weight: 600; }
+.md-typeset .grid.cards > ul > li { transition: border-color .2s; }
+.md-typeset .task-list-item { margin-bottom: .2rem; }
+.md-typeset details.drill-pick { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }
+#answer-timer { margin-left: .8rem; font-weight: 600; }

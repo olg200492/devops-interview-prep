@@ -1,0 +1,18 @@
+# Non-secret config → ConfigMap. Secret config → Secret (base64 is ENCODING, not encryption!).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: shop
+data:
+  APP_VERSION: "1.0.0"
+  REDIS_HOST: "redis"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: web-secret
+  namespace: shop
+type: Opaque
+stringData:                 # write plain text; the API server stores it base64-encoded
+  API_KEY: "sk_test_not_a_real_key"

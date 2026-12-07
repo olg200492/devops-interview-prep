@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: shop
+  labels: { app: web }
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels: { app: web }      # must match the template labels: this is how a ReplicaSet finds its pods
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1                  # at most 1 extra pod during an update
+      maxUnavailable: 0            # never drop below the desired count
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      containers:
+        - name: web
+          image: visit-counter:1.0      # built on Day 8, loaded into kind with `kind load`
+          imagePullPolicy: IfNotPresent
+          ports: [{ name: http, containerPort: 8000 }]
+          envFrom:
+            - configMapRef: { name: web-config }
+            - secretRef: { name: web-secret }
+          readinessProbe:               # gate traffic: not in Service endpoints until ready
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+          livenessProbe:                # restart if it hangs
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }    # used by the scheduler
+            limits: { cpu: 500m, memory: 256Mi }    # enforced by cgroups
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: shop
+spec:
+  type: ClusterIP                  # internal virtual IP + DNS name; load-balances across ready pods
+  selector: { app: web }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-nodeport
+  namespace: shop
+spec:
+  type: NodePort                   # opens the same port on every node (30000-32767)
+  selector: { app: web }
+  ports: [{ port: 80, targetPort: http, nodePort: 30080 }]

@@ -1,0 +1,18 @@
+# Start the toolbox from the repo root:
+#   docker compose -f labs/toolbox/compose.yaml run --rm toolbox
+services:
+  toolbox:
+    build: .
+    image: devops-lab-toolbox:latest
+    hostname: toolbox
+    stdin_open: true
+    tty: true
+    cap_add: [NET_ADMIN, NET_RAW, SYS_PTRACE]   # tcpdump, iptables, strace
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ../:/labs                                  # the labs folder
+      - /var/run/docker.sock:/var/run/docker.sock  # Terraform docker provider (Day 5/6)
+    group_add: ["${DOCKER_GID:-0}"]                  # docker.sock access (Linux: export DOCKER_GID=$(stat -c %g /var/run/docker.sock))
+    networks: [labnet]
+networks:
+  labnet: {}

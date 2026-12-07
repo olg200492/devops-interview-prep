@@ -1,0 +1,87 @@
+site_name: DevOps Interview Prep — Hands-on Labs
+site_description: A 14-day DevOps interview plan with a runnable, local hands-on lab for every concept.
+site_url: https://olg200492.github.io/devops-interview-prep/
+repo_url: https://github.com/olg200492/devops-interview-prep
+repo_name: devops-interview-prep
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  icon:
+    logo: material/console
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle: { icon: material/weather-night, name: Dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle: { icon: material/weather-sunny, name: Light mode }
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+extra_css: [assets/extra.css]
+extra_javascript: [assets/progress.js, assets/quiz.js]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.highlight: { anchor_linenums: true, line_spans: __span }
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tasklist: { custom_checkbox: true, clickable_checkbox: true }
+  - pymdownx.tabbed: { alternate_style: true }
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.snippets:
+      base_path: ["."]          # lets pages embed real lab files: --8<-- "labs/..."
+      check_paths: true
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - The 14-day plan: plan.md
+  - Week 1 labs:
+      - "Day 1 · Company research": labs/day01-research.md
+      - "Day 2 · Linux, OS & networking": labs/day02-linux-networking.md
+      - "Day 3 · Git & cloud fundamentals": labs/day03-git-cloud.md
+      - "Day 4 · Scripting": labs/day04-scripting.md
+      - "Day 5 · Terraform basics": labs/day05-terraform-basics.md
+      - "Day 6 · Terraform intermediate": labs/day06-terraform-intermediate.md
+      - "Day 7 · Ansible": labs/day07-ansible.md
+  - Week 2 labs:
+      - "Day 8 · Docker": labs/day08-docker.md
+      - "Day 9 · Kubernetes": labs/day09-kubernetes.md
+      - "Day 10 · CI/CD": labs/day10-cicd.md
+      - "Day 11 · Observability": labs/day11-observability.md
+      - "Day 12 · Security & networking": labs/day12-security-networking.md
+      - "Day 13 · Design & troubleshooting": labs/day13-design-troubleshooting.md
+      - "Day 14 · Mock interview": labs/day14-mock-interview.md
+  - Resume & ATS: labs/ats-resume.md

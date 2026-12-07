@@ -1,19 +1,25 @@
 # 14-Day Emergency DevOps Interview Prep Plan
 
-This two-week plan gives you a clear, day-by-day roadmap to get ready for a DevOps Engineer interview. It’s designed to help you cover all the important areas—from basic concepts like Linux, Networking, and Git, to hands-on practice, cloud system design, kubernetes and interview techniques.
+This two-week plan gives you a clear, day-by-day roadmap to get ready for a DevOps Engineer interview. It’s designed to help you cover all the important areas—from basic concepts like Linux, Networking, and Git, to hands-on practice, cloud system design, Kubernetes and interview techniques.
 
 Here’s what’s included:
 
 - A detailed list of DevOps topics you should know
+- **A runnable hands-on lab for every day** — all local with Docker + kind, no cloud account needed
 - Tips on how to plan and research companies
 - Guidance for behavioral interview questions
-- Resume preparation tips and useful tools
+- Resume preparation tips, useful tools, and an ATS keyword checker
+
+> 🌐 **Lab website:** https://olg200492.github.io/devops-interview-prep/
+>
+> 🚀 **Quick start:** `git clone` this repo, then `docker compose -f labs/toolbox/compose.yaml run --rm toolbox` — see [Getting started](https://olg200492.github.io/devops-interview-prep/getting-started/). Lab code lives in [`labs/`](https://github.com/olg200492/devops-interview-prep/tree/main/labs), site pages in [`docs/`](https://github.com/olg200492/devops-interview-prep/tree/main/docs).
 
 ---
 
 ## Week 1: Foundations & Core Technologies
 
 ### 🗓️ Day 1: Strategic Planning & Company Research
+> 🧪 **Hands-on lab:** [Day 1 lab](https://olg200492.github.io/devops-interview-prep/labs/day01-research/)
 
 > **🎯 Goal:** Understand the company's context, the specific role, and the likely interview focus areas.
 
@@ -30,6 +36,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 2: 🐧 Linux & Foundational Concepts (OS/Networking)
+> 🧪 **Hands-on lab:** [Day 2 lab](https://olg200492.github.io/devops-interview-prep/labs/day02-linux-networking/)
 
 > **🎯 Goal:** Solidify core Linux command-line skills and understanding of fundamental Operating System and Networking concepts.
 
@@ -42,7 +49,7 @@ Here’s what’s included:
     * Archiving/Compression: `tar`, `gzip`, `gunzip`.
     * Disk Usage: `df`, `du`.
     * Basic Networking Tools: `ping`, `ip addr` (or `ifconfig`), `netstat`, `ss`, `traceroute`, `dig`, `nslookup`, `curl`, `wget`, `lsof`.
-    * Process Management: `ps`, `top`, `htop`, `kill`, `nice`, `systemctl`, `service`, `uptime`, `dmesg | tail`, `vmstat 1`, `mpstat -P ALL 1`, `pidstat 1`, `iostat -xz 1`, `free -m`, `sar -n DEV 1`, `sar -n TCP,ETCP 1`
+    * Performance Triage ("60-second checklist"): `uptime`, `dmesg | tail`, `vmstat 1`, `mpstat -P ALL 1`, `pidstat 1`, `iostat -xz 1`, `free -m`, `sar -n DEV 1`, `sar -n TCP,ETCP 1`, `top`.
 * **Operating System Concepts:**
     * Filesystem Hierarchy Standard (FHS).
     * `/proc` filesystem
@@ -72,6 +79,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 3: 💡 DevOps Concepts, Cloud Fundamentals & Git Essentials
+> 🧪 **Hands-on lab:** [Day 3 lab](https://olg200492.github.io/devops-interview-prep/labs/day03-git-cloud/)
 
 > **🎯 Goal:** Understand core DevOps philosophies, the basics of their primary cloud environment, and master essential `Git` version control concepts and workflows.
 
@@ -91,6 +99,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 4: 💻 Scripting for Automation (`Python`/`Bash`)
+> 🧪 **Hands-on lab:** [Day 4 lab](https://olg200492.github.io/devops-interview-prep/labs/day04-scripting/)
 
 > **🎯 Goal:** Develop practical scripting skills, leveraging Linux fundamentals and assuming code is managed in `Git`, for automating common DevOps tasks.
 
@@ -110,6 +119,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 5: 🏗️ Infrastructure as Code (IaC) - Part 1 (Fundamentals & Tooling)
+> 🧪 **Hands-on lab:** [Day 5 lab](https://olg200492.github.io/devops-interview-prep/labs/day05-terraform-basics/)
 
 > **🎯 Goal:** Understand IaC principles and gain hands-on experience with a primary tool (e.g., `Terraform`), managing code with `Git`.
 
@@ -125,6 +135,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 6: 🏗️ Infrastructure as Code (IaC) - Part 2 (Intermediate Concepts)
+> 🧪 **Hands-on lab:** [Day 6 lab](https://olg200492.github.io/devops-interview-prep/labs/day06-terraform-intermediate/)
 
 > **🎯 Goal:** Explore more advanced IaC features, best practices, and structure, managed within `Git`.
 
@@ -140,6 +151,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 7: ⚙️ Configuration Management (`Ansible`/`Chef`/`Puppet`)
+> 🧪 **Hands-on lab:** [Day 7 lab](https://olg200492.github.io/devops-interview-prep/labs/day07-ansible/)
 
 > **🎯 Goal:** Understand the role of configuration management and gain basic proficiency in one tool (e.g., `Ansible`), managing code with `Git`.
 
@@ -161,6 +173,7 @@ Here’s what’s included:
 ## Week 2: Orchestration, Pipelines, Operations & Practice
 
 ### 🗓️ Day 8: 🐳 Containers (`Docker`)
+> 🧪 **Hands-on lab:** [Day 8 lab](https://olg200492.github.io/devops-interview-prep/labs/day08-docker/)
 
 > **🎯 Goal:** Master `Docker` fundamentals for building, shipping, and running applications consistently. (`Dockerfile`s managed in `Git`).
 
@@ -177,6 +190,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 9: ☸️ Container Orchestration (`Kubernetes`/`ECS`)
+> 🧪 **Hands-on lab:** [Day 9 lab](https://olg200492.github.io/devops-interview-prep/labs/day09-kubernetes/)
 
 > **🎯 Goal:** Understand the need for orchestration and learn the fundamentals of a key platform (`Kubernetes` highly recommended). (YAML manifests managed in `Git`).
 
@@ -194,6 +208,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 10: 🚀 CI/CD Pipelines & Tools
+> 🧪 **Hands-on lab:** [Day 10 lab](https://olg200492.github.io/devops-interview-prep/labs/day10-cicd/)
 
 > **🎯 Goal:** Design and understand continuous integration and continuous delivery/deployment workflows and common tooling, triggered from `Git` repositories.
 
@@ -209,6 +224,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 11: 📈 Monitoring, Logging & Observability
+> 🧪 **Hands-on lab:** [Day 11 lab](https://olg200492.github.io/devops-interview-prep/labs/day11-observability/)
 
 > **🎯 Goal:** Understand how to monitor systems effectively using the pillars of observability (metrics, logs, traces) and the tools involved.
 
@@ -226,6 +242,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 12: 🛡️ Security & Advanced Networking / Infrastructure Concepts
+> 🧪 **Hands-on lab:** [Day 12 lab](https://olg200492.github.io/devops-interview-prep/labs/day12-security-networking/)
 
 > **🎯 Goal:** Integrate fundamental security (`DevSecOps`) and explore more advanced networking and infrastructure concepts relevant in complex environments.
 
@@ -252,6 +269,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 13: 📐 System Design Practice & Troubleshooting
+> 🧪 **Hands-on lab:** [Day 13 lab](https://olg200492.github.io/devops-interview-prep/labs/day13-design-troubleshooting/)
 
 > **🎯 Goal:** Apply accumulated knowledge to design DevOps-related systems and practice common troubleshooting scenarios systematically.
 
@@ -272,6 +290,7 @@ Here’s what’s included:
 ---
 
 ### 🗓️ Day 14: 🤝 Behavioral Prep, Final Review & Mock Interviews
+> 🧪 **Hands-on lab:** [Day 14 lab](https://olg200492.github.io/devops-interview-prep/labs/day14-mock-interview/)
 
 > **🎯 Goal:** Polish behavioral answers, conduct final reviews, simulate interview pressure through mocks, and ensure logistical readiness.
 
@@ -295,6 +314,8 @@ Here’s what’s included:
 ---
 
 ## Other Important Information
+
+> 🧪 **Hands-on lab:** [Resume & ATS lab](https://olg200492.github.io/devops-interview-prep/labs/ats-resume/) — score your resume against a job description with `labs/ats/ats_check.py`.
 
 ### 📌 Understanding the ATS (Applicant Tracking System)
 
@@ -326,6 +347,7 @@ To ensure your resume makes it through the initial scan:
 - **Avoid images, logos, or flashy designs** that can confuse the parsing system.
 
 Tip: **Use standard headings** like “Experience,” “Education,” and “Skills” — ATS tools are trained to recognize these.
+
 ---
 
 ### 🛠️ Helpful Tools for Resume Building
@@ -336,6 +358,7 @@ Tip: **Use standard headings** like “Experience,” “Education,” and “Sk
 4. [Novoresume](https://novoresume.com/) – ATS-friendly templates with tips.
 5. [Zety](https://zety.com/resume-builder) – Easy tool with customization and guidance.
 6. [Microsoft](https://create.microsoft.com/en-us/templates/ats-resumes) – Beat the bots and land the job with ATS-friendly resume.
+
 ---
 
 ### 🧾 What to Include in a DevOps Resume (ATS-Focused)

@@ -1,0 +1,46 @@
+# Day 12 network playground.
+#   docker compose -f labs/day12-security-networking/compose.yaml up -d
+#   docker compose -f labs/day12-security-networking/compose.yaml exec toolbox bash
+#
+#   lb        → nginx load balancer: :8001 round robin · :8002 least_conn · :8003 ip_hash · :8004 weighted
+#               :8005 L7 path routing · :8006 caching proxy ("CDN edge") · :9000 L4 TCP proxy
+#   web1-3    → backends (traefik/whoami prints which one answered; ?wait=2s makes it slow)
+#   api1-2    → API backends for path routing
+#   bastion   → the only host on both networks; private-db is reachable ONLY through it
+include:
+  - ../toolbox/compose.yaml
+services:
+  web1: { image: traefik/whoami:latest, command: ["--name", "web1"], networks: [labnet] }
+  web2: { image: traefik/whoami:latest, command: ["--name", "web2"], networks: [labnet] }
+  web3: { image: traefik/whoami:latest, command: ["--name", "web3"], networks: [labnet] }
+  api1: { image: traefik/whoami:latest, command: ["--name", "api1"], networks: [labnet] }
+  api2: { image: traefik/whoami:latest, command: ["--name", "api2"], networks: [labnet] }
+
+  lb:
+    image: nginx:1.27-alpine
+    volumes: ["./lb/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["8001-8006:8001-8006", "9000:9000"]
+    depends_on: [web1, web2, web3, api1, api2]
+    networks: [labnet]
+
+  tls:                                   # start after generating certs: --profile tls
+    image: nginx:1.27-alpine
+    profiles: ["tls"]
+    volumes:
+      - ./tls/nginx-tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./tls/certs:/etc/nginx/certs:ro
+    ports: ["8443:443"]
+    networks: [labnet]
+
+  bastion:
+    build: ../day07-ansible/node
+    hostname: bastion
+    networks: [labnet, private]
+  private-db:
+    build: ../day07-ansible/node
+    hostname: private-db
+    networks: [private]                  # no route from labnet: only via bastion
+
+networks:
+  private:
+    internal: true                       # no outbound internet either (like a private subnet without NAT)

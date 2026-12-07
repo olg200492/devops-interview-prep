@@ -1,0 +1,22 @@
+Senior DevOps Engineer (fictional company, sample job description)
+
+About the role
+We are looking for a DevOps Engineer to own our cloud platform on AWS. You will build and
+run Kubernetes (EKS) clusters, manage infrastructure as code with Terraform, and improve our
+CI/CD pipelines in GitHub Actions and Argo CD for 40+ microservices.
+
+Responsibilities
+- Design, build and operate AWS infrastructure using Terraform and Helm
+- Run Kubernetes workloads in production; own scaling, upgrades and reliability
+- Build CI/CD pipelines with GitHub Actions; implement GitOps with Argo CD
+- Improve observability with Prometheus, Grafana and OpenTelemetry; own alerting and on-call
+- Embed security in the pipeline (DevSecOps): image scanning, secrets management with Vault, IAM least privilege
+- Automate operational work with Python and Bash
+- Lead incident response and blameless postmortems
+
+Requirements
+- 4+ years in DevOps / SRE roles
+- Strong Linux and networking fundamentals (DNS, TCP/IP, load balancing, VPC design)
+- Hands-on experience with Docker, Kubernetes, Terraform and AWS
+- Experience with monitoring and observability tools
+- Nice to have: Kafka, PostgreSQL, Redis, CKA or AWS certifications

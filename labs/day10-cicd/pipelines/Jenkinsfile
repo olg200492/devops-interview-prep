@@ -1,0 +1,48 @@
+// The same pipeline as a Jenkins declarative pipeline (for comparison).
+pipeline {
+  agent { label 'docker' }
+  options { timestamps(); timeout(time: 30, unit: 'MINUTES'); disableConcurrentBuilds() }
+  environment {
+    APP_DIR = 'labs/day08-docker'
+    IMAGE   = "registry.example.com/visit-counter:${env.GIT_COMMIT.take(7)}"
+  }
+  stages {
+    stage('Test') {
+      agent { docker { image 'python:3.12-slim' } }
+      steps {
+        sh 'pip install -r $APP_DIR/app/requirements.txt pytest ruff'
+        sh 'ruff check $APP_DIR/app && pytest -q $APP_DIR/app --junitxml=report.xml'
+      }
+      post { always { junit 'report.xml' } }
+    }
+    stage('Build & Scan') {
+      steps {
+        sh 'docker build -t $IMAGE $APP_DIR'
+        sh 'grype $IMAGE --fail-on critical --only-fixed'
+      }
+    }
+    stage('Push') {
+      when { branch 'main' }
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'registry', usernameVariable: 'U', passwordVariable: 'P')]) {
+          sh 'echo $P | docker login registry.example.com -u $U --password-stdin && docker push $IMAGE'
+        }
+      }
+    }
+    stage('Deploy staging') {
+      when { branch 'main' }
+      steps { sh 'kubectl --context staging -n shop set image deploy/web web=$IMAGE && kubectl --context staging -n shop rollout status deploy/web' }
+    }
+    stage('Approve') {
+      when { branch 'main' }
+      steps { input message: "Deploy ${env.IMAGE} to production?", ok: 'Ship it' }
+    }
+    stage('Deploy prod') {
+      when { branch 'main' }
+      steps { sh 'kubectl --context prod -n shop set image deploy/web web=$IMAGE && kubectl --context prod -n shop rollout status deploy/web' }
+    }
+  }
+  post {
+    failure { echo 'Notify the team (Slack/email) here' }
+  }
+}

@@ -1,0 +1,15 @@
+site/
+.cache/
+__pycache__/
+*.pyc
+.venv/
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl
+# lab outputs
+labs/**/out/
+labs/day07-ansible/.ssh/
+labs/day12-security-networking/tls/certs/

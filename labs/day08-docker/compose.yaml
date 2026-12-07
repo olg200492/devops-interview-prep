@@ -1,0 +1,34 @@
+# Web app + Redis, with a named volume, a private network and health-gated startup.
+#   docker compose -f labs/day08-docker/compose.yaml up -d --build
+services:
+  web:
+    build: .
+    image: visit-counter:local
+    ports: ["8000:8000"]
+    environment:
+      REDIS_HOST: redis
+      APP_VERSION: "1.0.0"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: [backend]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { cpus: "0.50", memory: 256M }
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]   # persist to /data
+    volumes: [redis-data:/data]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 10
+
+volumes:
+  redis-data:
+
+networks:
+  backend:

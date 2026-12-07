@@ -1,0 +1,21 @@
+route:
+  receiver: team-checkout
+  group_by: [alertname]          # one notification per alert type, not per series
+  group_wait: 10s                # wait to batch alerts that fire together
+  group_interval: 1m
+  repeat_interval: 1h            # re-notify if still firing
+  routes:
+    - matchers: [severity="page"]
+      receiver: oncall-pager
+    - matchers: [severity="ticket"]
+      receiver: team-checkout
+
+receivers:
+  - name: oncall-pager           # would be PagerDuty/Opsgenie
+    webhook_configs: [{ url: "http://alert-sink:8080/pager", send_resolved: true }]
+  - name: team-checkout          # would be Slack/Teams/email
+    webhook_configs: [{ url: "http://alert-sink:8080/slack", send_resolved: true }]
+
+inhibit_rules:                   # if the service is DOWN, don't also page about its errors/latency
+  - source_matchers: [alertname="ShopApiDown"]
+    target_matchers: [alertname=~"HighErrorRate|HighLatencyP99"]
